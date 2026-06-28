@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Preview</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #07070a;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .image-upload {
+            border: 2px dashed #e06a4e;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .image-upload:hover {
+            background: rgba(224, 106, 78, 0.1);
+        }
+        #imagePreview {
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 16px;
+            display: none;
+        }
+        #imagePreview.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Design Preview</h1>
+        <div class="image-upload" onclick="document.getElementById('fileInput').click()">
+            <p>Cliquez ici pour uploader une image du design</p>
+            <input type="file" id="fileInput" accept="image/*" style="display: none" onchange="previewImage(event)">
+        </div>
+        <img id="imagePreview" alt="Design Preview">
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('imagePreview');
+                    img.src = e.target.result;
+                    img.classList.add('show');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
